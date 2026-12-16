@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+programs/target
+*.log
+.env*
+films/**/frames
+films/**/out/*.png
+films/**/*.mp4
+films/**/audio
+qa-wallet.json

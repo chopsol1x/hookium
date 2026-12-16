@@ -1,0 +1,16 @@
+[workspace]
+members = ["hookium"]
+resolver = "2"
+
+[workspace.dependencies]
+solana-program = "3"
+solana-system-interface = { version = "2", features = ["bincode"] }
+solana-sha256-hasher = "3"
+spl-token-2022-interface = "2"
+spl-transfer-hook-interface = "2"
+spl-tlv-account-resolution = "0.11"
+
+[profile.release]
+overflow-checks = true
+codegen-units = 1
+opt-level = 3

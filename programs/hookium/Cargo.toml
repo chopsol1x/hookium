@@ -1,0 +1,23 @@
+[package]
+name = "hookium"
+version = "0.1.0"
+edition = "2021"
+description = "Hookium: a Token-2022 transfer hook that locks sealed token accounts behind one-time hash-based (Winternitz) signatures."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program = { workspace = true }
+solana-system-interface = { workspace = true }
+solana-sha256-hasher = { workspace = true }
+spl-token-2022-interface = { workspace = true }
+spl-transfer-hook-interface = { workspace = true }
+spl-tlv-account-resolution = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
