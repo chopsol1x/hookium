@@ -469,3 +469,9 @@
 @layer components {
   @media (max-width: 560px) { .cell { padding: 18px 14px 20px; min-width: 0; } .cell-k { letter-spacing: 0.12em; flex-wrap: wrap; } .cell-v { font-size: 18px; } }
 }
+/* Landing intro (components/home/Dive.tsx). The CSS fade is a safety net in case the script never runs. */
+.dive { position: fixed; inset: 0; z-index: 200; background: #07080a; animation: dive-safety 0.5s 7s forwards; }
+main:has(> .dive) { z-index: 60; } /* main is a stacking context under the nav: lift it while the intro plays */
+.dive canvas { display: block; width: 100%; height: 100%; }
+@keyframes dive-safety { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .dive { display: none; } }

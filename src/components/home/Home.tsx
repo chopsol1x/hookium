@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LiveStrip } from "./LiveStrip";
+import { Dive } from "./Dive";
 import { brand } from "@/lib/brand";
 
 function Sec({ n, label, title, lede, children }: { n: string; label: string; title: React.ReactNode; lede?: React.ReactNode; children?: React.ReactNode }) {
@@ -43,6 +44,7 @@ const FAQ = [
 export function Home() {
   return (
     <>
+      <Dive />
       <section className="k-hero">
         <div className="wrap">
           <div className="k-hero-grid">
