@@ -23,8 +23,8 @@ jobs:
       - name: build
         run: npm run build && touch out/.nojekyll
         env:
-          PAGES_BASE: /hookium
-          NEXT_PUBLIC_SITE_URL: "https://chopsol1x.github.io/hookium"
+          PAGES_BASE: ""
+          NEXT_PUBLIC_SITE_URL: "https://usehookium.xyz"
           NEXT_PUBLIC_CA: "${{ vars.NEXT_PUBLIC_CA }}"
           NEXT_PUBLIC_RPC_URL: "${{ vars.NEXT_PUBLIC_RPC_URL }}"
       - uses: actions/upload-pages-artifact@v3

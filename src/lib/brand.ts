@@ -2,7 +2,7 @@ export const brand = {
   name: "Hookium",
   ticker: "$HOOKIUM",
   domain: "usehookium.fun",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://chopsol1x.github.io/hookium",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://usehookium.xyz",
   x: process.env.NEXT_PUBLIC_X_URL || "https://x.com/usehookium",
   xHandle: "@usehookium",
   repo: "https://github.com/chopsol1x/hookium",
