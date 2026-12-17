@@ -2,7 +2,8 @@ import { Connection, PublicKey, type VersionedTransactionResponse } from "@solan
 import { getTokenMetadata, getTransferHook, unpackAccount, unpackMint } from "@solana/spl-token";
 import { HOOK_ID, SEAL, TOKEN_2022 } from "./constants";
 import { decodeSeal, type Seal } from "./layout";
-import { metasPda, sealPda } from "./pda";
+import { ata, metasPda, sealPda } from "./pda";
+import { programIndex, rememberedMints } from "./chainIndex";
 
 export async function programDeployed(conn: Connection) {
   const info = await conn.getAccountInfo(HOOK_ID, "confirmed");
@@ -27,10 +28,31 @@ export type Holding = {
   seal: Seal | null;
 };
 
+/** Token-2022 accounts of `owner`: every one when the RPC allows getTokenAccountsByOwner (a keyed RPC, a local
+ *  chain); otherwise (free public endpoints refuse it) the owner's associated account of every Hookium mint. */
+async function ownerAccounts(conn: Connection, owner: PublicKey) {
+  try {
+    const res = await conn.getTokenAccountsByOwner(owner, { programId: TOKEN_2022 }, "confirmed");
+    return res.value.map((a) => unpackAccount(a.pubkey, a.account, TOKEN_2022));
+  } catch {
+    const idx = await programIndex(conn);
+    const mints = [...new Set([...idx.mints, ...rememberedMints()])].map((m) => new PublicKey(m));
+    const out = [];
+    for (let i = 0; i < mints.length; i += 100) {
+      const addrs = mints.slice(i, i + 100).map((m) => ata(owner, m));
+      const infos = await conn.getMultipleAccountsInfo(addrs, "confirmed");
+      for (let j = 0; j < addrs.length; j++) {
+        const inf = infos[j];
+        if (inf && inf.owner.equals(TOKEN_2022)) out.push(unpackAccount(addrs[j], inf, TOKEN_2022));
+      }
+    }
+    return out;
+  }
+}
+
 /** Every Token-2022 account of `owner` whose mint points its transfer hook at Hookium. */
 export async function loadHoldings(conn: Connection, owner: PublicKey): Promise<Holding[]> {
-  const res = await conn.getTokenAccountsByOwner(owner, { programId: TOKEN_2022 }, "confirmed");
-  const accts = res.value.map((a) => unpackAccount(a.pubkey, a.account, TOKEN_2022));
+  const accts = await ownerAccounts(conn, owner);
   const mints = [...new Set(accts.map((a) => a.mint.toBase58()))].map((m) => new PublicKey(m));
   const out: Holding[] = [];
   for (let i = 0; i < mints.length; i += 50) {
@@ -75,7 +97,14 @@ export type Stats = { deployed: boolean; seals: Seal[]; mints: number; sends: bi
 export async function loadStats(conn: Connection): Promise<Stats> {
   const deployed = await programDeployed(conn);
   if (!deployed) return { deployed, seals: [], mints: 0, sends: 0n, tokens: 0 };
-  const all = await conn.getProgramAccounts(HOOK_ID, { commitment: "confirmed", dataSlice: { offset: 0, length: SEAL.sig } });
+  // getProgramAccounts where the RPC allows it; free public endpoints refuse it, then the keyless index (chainIndex.ts)
+  let all: { pubkey: PublicKey; account: { data: Buffer } }[];
+  try {
+    all = [...(await conn.getProgramAccounts(HOOK_ID, { commitment: "confirmed", dataSlice: { offset: 0, length: SEAL.sig } }))];
+  } catch {
+    const idx = await programIndex(conn);
+    all = [...idx.owned].map(([a, inf]) => ({ pubkey: new PublicKey(a), account: { data: inf.data.subarray(0, SEAL.sig) } }));
+  }
   const seals: Seal[] = [];
   let mints = 0;
   for (const a of all) {

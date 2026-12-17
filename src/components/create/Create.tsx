@@ -9,6 +9,7 @@ import { buildCreateToken } from "@/lib/hookium/flows";
 import { plainError, signAndSend } from "@/lib/hookium/run";
 import { explorerAddr } from "@/lib/hookium/constants";
 import { useStats } from "@/lib/hookium/useStats";
+import { rememberMint } from "@/lib/hookium/chainIndex";
 
 export function Create() {
   const { connection } = useConnection();
@@ -43,6 +44,7 @@ export function Create() {
       });
       await signAndSend(connection, wallet, b.txs);
       setMint(b.mint.toBase58());
+      rememberMint(b.mint.toBase58());
     } catch (e) {
       setErr(plainError(e));
     } finally {
