@@ -15,6 +15,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { MARK_PATH } from "@/lib/mark";
+import { pauseScroll, resumeScroll } from "@/components/shell/SmoothScroll";
 
 const RAMP = " .:-=+*#%@";
 const HEX = "0123456789abcdef";
@@ -66,6 +67,7 @@ export function Dive() {
     const font = getComputedStyle(root).getPropertyValue("--font-mono").trim() || "monospace";
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
+    pauseScroll();
     scrollTo(0, 0);
 
     let Wd = 0, Ht = 0, dpr = 1, cols = 0, rows = 0;
@@ -278,6 +280,7 @@ export function Dive() {
       removeEventListener("resize", size);
       ev.forEach((e) => removeEventListener(e, skip));
       root.style.overflow = prevOverflow;
+      resumeScroll();
       if (performance.now() - t0 > 300) verdict = false; // left mid-intro (not React's dev double run)
       if (!done) root.classList.remove("dive-hold");
     };

@@ -5,6 +5,7 @@ import { Providers } from "@/components/Providers";
 import { Nav } from "@/components/shell/Nav";
 import { Footer } from "@/components/shell/Footer";
 import { Reveal } from "@/components/shell/Reveal";
+import { SmoothScroll } from "@/components/shell/SmoothScroll";
 import { AsciiField } from "@/components/fx/AsciiField";
 import { brand } from "@/lib/brand";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <Reveal />
+          <SmoothScroll />
         </Providers>
       </body>
     </html>
