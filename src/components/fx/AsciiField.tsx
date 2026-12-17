@@ -40,14 +40,9 @@ export function AsciiField() {
     const fine = matchMedia("(pointer: fine)").matches;
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() || "monospace";
     const t0 = performance.now();
-    let fresh = !sessionStorage.getItem("hookium:field");
-    // The landing intro hands its mark over here: decode the glyph mark in from that moment.
-    let introAt = 0.15;
-    const onDive = () => {
-      fresh = true;
-      introAt = (performance.now() - t0) / 1000;
-    };
-    addEventListener("hookium:dive", onDive);
+    const fresh = !sessionStorage.getItem("hookium:field");
+    // The landing intro (home/Dive.tsx) draws this same glyph mark on this clock, so its last frame matches ours.
+    (window as unknown as { __fieldT0?: number }).__fieldT0 = t0;
     sessionStorage.setItem("hookium:field", "1");
 
     let W = 0, H = 0, cols = 0, rows = 0, dpr = 1;
@@ -113,7 +108,7 @@ export function AsciiField() {
       ctx.clearRect(0, 0, W, H);
       ctx.font = `500 ${CH * 0.78}px ${font}`;
       ctx.textBaseline = "top";
-      const intro = fresh && !reduce ? Math.min(1, Math.max(0, (t - introAt) / 1.3)) : 1;
+      const intro = fresh && !reduce ? Math.min(1, Math.max(0, (t - 0.15) / 1.6)) : 1;
       const markAlpha = dim * (narrow ? 0.38 : 1) * (1 - Math.min(Math.max((sy - H * 0.35) / H, 0), 1) * 0.55);
       const sweep = ((t % 7) / 7) * 2.4 - 0.7;
       const drift = t * 0.35;
@@ -183,7 +178,6 @@ export function AsciiField() {
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("resize", size);
-      removeEventListener("hookium:dive", onDive);
       removeEventListener("pointermove", move);
       removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", leave);
