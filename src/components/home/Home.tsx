@@ -61,7 +61,7 @@ export function Home() {
                 <Link href="/vault" className="btn btn-amber">Open the vault <span className="arrow">&rarr;</span></Link>
                 <Link href="/developers" className="btn btn-ghost">Read the spec</Link>
               </div>
-              <CaLine />
+              <CaLine placeholder />
             </div>
             <div />
           </div>
