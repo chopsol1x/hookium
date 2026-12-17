@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LiveStrip } from "./LiveStrip";
 import { Dive } from "./Dive";
+import { CaLine } from "./CaLine";
 import { brand } from "@/lib/brand";
 
 function Sec({ n, label, title, lede, children }: { n: string; label: string; title: React.ReactNode; lede?: React.ReactNode; children?: React.ReactNode }) {
@@ -60,6 +61,7 @@ export function Home() {
                 <Link href="/vault" className="btn btn-amber">Open the vault <span className="arrow">&rarr;</span></Link>
                 <Link href="/developers" className="btn btn-ghost">Read the spec</Link>
               </div>
+              <CaLine />
             </div>
             <div />
           </div>
@@ -180,7 +182,7 @@ export function Home() {
       </Sec>
 
       <Sec n="08" label={brand.ticker} title="The coin pays for the road to mainnet." lede="$HOOKIUM is the project coin. Its creator fees pay for the mainnet program deploy first, then an independent audit, then buy back and burn $HOOKIUM in published rounds. No yield, no payouts. The fee use switches on only once the coin exists.">
-        {brand.ca ? <p className="fine">CA: {brand.ca}</p> : <p className="fine">Contract address posted here and on X at launch.</p>}
+        <CaLine empty={<p className="fine">Contract address posted here and on X at launch.</p>} />
       </Sec>
 
       <Sec n="09" label="Questions" title="Plain answers.">

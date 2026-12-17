@@ -9,3 +9,9 @@ films/**/out/*.png
 films/**/*.mp4
 films/**/audio
 qa-wallet.json
+films/**/frames-4x5
+films/**/preview
+films/**/qa
+films/**/score.wav
+films/**/_graph.txt
+films/**/audio/music/*.raw

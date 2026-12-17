@@ -26,6 +26,7 @@ jobs:
           PAGES_BASE: ""
           NEXT_PUBLIC_SITE_URL: "https://usehookium.xyz"
           NEXT_PUBLIC_CA: "${{ vars.NEXT_PUBLIC_CA }}"
+          NEXT_PUBLIC_ADMIN: "${{ vars.NEXT_PUBLIC_ADMIN }}"
           NEXT_PUBLIC_RPC_URL: "${{ vars.NEXT_PUBLIC_RPC_URL }}"
       - uses: actions/upload-pages-artifact@v3
         with: { path: out }
